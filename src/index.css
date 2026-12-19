@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+  }
+}
+
+/* Isolated LTR helper for Python code and English snippets inside RTL pages */
+.code-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  tab-size: 4;
+}
+
+.inline-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Print sheet base styling (exact A4 dimensions, B&W high contrast) */
+.exam-sheet {
+  background: #ffffff;
+  color: #000000;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.exam-sheet.portrait {
+  width: 210mm;
+  height: 297mm;
+}
+
+.exam-sheet.landscape {
+  width: 297mm;
+  height: 210mm;
+}
+
+/* Corner fiducial markers (square-in-square) */
+.fiducial-marker {
+  position: absolute;
+  width: 11mm;
+  height: 11mm;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.fiducial-marker::after {
+  content: "";
+  width: 5.5mm;
+  height: 5.5mm;
+  background: #ffffff;
+  display: block;
+}
+
+.fiducial-marker::before {
+  content: "";
+  position: absolute;
+  width: 2.5mm;
+  height: 2.5mm;
+  background: #000000;
+  z-index: 2;
+}
+
+.fiducial-tl { top: 6mm; left: 6mm; }
+.fiducial-tr { top: 6mm; right: 6mm; }
+.fiducial-br { bottom: 6mm; right: 6mm; }
+.fiducial-bl { bottom: 6mm; left: 6mm; }
+
+/* Print rules: exact A4, hide app chrome, page breaks between sheets */
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .print-only-container > * + * {
+    margin-top: 0 !important;
+  }
+
+  .print-sheet-item {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet-item:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-scale-wrapper {
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .exam-sheet {
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .exam-sheet.portrait {
+    width: 210mm !important;
+    height: 296.5mm !important;
+  }
+
+  .exam-sheet.landscape {
+    width: 297mm !important;
+    height: 209.5mm !important;
+  }
+}
